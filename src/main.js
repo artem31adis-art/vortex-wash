@@ -43,7 +43,7 @@ motion.add({
   lenis = scroll.lenis;
   const offStorm = initStorm(hero);
   const offGlass = conditions.fine ? initGlass(document) : () => {};
-  const offRibbon = initRibbon(document.querySelector('[data-detail-body]'));
+  const offRibbon = initRibbon(document.querySelector('[data-detail-body]'), conditions);
   const offWeight = conditions.fine ? initHeroWeight(hero) : () => {};
   return () => {
     lenis = null;

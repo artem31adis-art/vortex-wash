@@ -5,16 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#07080A">
-  <meta name="description" content="VORTEX WASH — студия детейлинг-мойки в Омске. Бережная мойка, уход за салоном, полировка и защита кузова.">
+  <meta name="description" content="VORTEX WASH , студия детейлинг-мойки в Омске. Бережная мойка, уход за салоном, полировка и защита кузова.">
   <link rel="icon" href="/mark.svg" type="image/svg+xml">
-  <title>VORTEX WASH — студия детейлинга в Омске</title>
+  <title>VORTEX WASH , студия детейлинга в Омске</title>
   <style>
-    html, body { margin: 0; background: #07080A; color: #F3F4EF; color-scheme: dark; }
+    :root { --bg: #07080A; --ink: #F3F4EF; --shutter-track: #2e3034; --shutter-light: #d7dbe2; }
+    html, body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--ink); color-scheme: dark; }
     a { color: inherit; }
-    .intro-shutter { display: none; position: fixed; inset: 0; z-index: 12; background: #07080A; }
+    .intro-shutter { display: none; position: fixed; inset: 0; z-index: 12; background: var(--bg); }
     .intro-pending .intro-shutter { display: grid; place-items: center; }
-    .intro-shutter span { inline-size: 88px; block-size: 1px; overflow: hidden; background: #2e3034; }
-    .intro-shutter span::after { content: ''; display: block; inline-size: 48%; block-size: 100%; background: #d7dbe2; animation: shutter-sweep .95s ease-in-out infinite; }
+    .intro-shutter span { inline-size: 88px; block-size: 1px; overflow: hidden; background: var(--shutter-track); }
+    .intro-shutter span::after { content: ''; display: block; inline-size: 48%; block-size: 100%; background: var(--shutter-light); animation: shutter-sweep .95s ease-in-out infinite; }
     @keyframes shutter-sweep { from { transform: translateX(-105%); } to { transform: translateX(215%); } }
     @media (prefers-reduced-motion: reduce) { .intro-pending .intro-shutter { display: none; } }
   </style>
@@ -54,7 +55,7 @@
         </picture>
       </div>
       <div class="hero__scene">
-        <div class="hero__label-wrap"><p class="hero__label" data-intro-ui><span></span> Студия детейлинга <i></i> Омск</p></div>
+        <div class="hero__label-wrap"><p class="hero__label" data-intro-ui><span></span> Студия детейлинга в Омске</p></div>
         <h1 id="hero-title" class="sr-only">VORTEX WASH</h1>
         <div class="hero__stage" aria-hidden="true">
           <div class="hero__back">
@@ -124,19 +125,19 @@
       <div class="ribbon" aria-hidden="true"><canvas data-ribbon></canvas></div>
     <section class="section container" id="services" aria-labelledby="services-title" tabindex="-1">
       <div data-services-arrival><div class="section__head">
-        <p class="eyebrow">Услуги</p><h2 id="services-title">Уход по задаче</h2>
+        <h2 id="services-title">Уход по задаче</h2>
       </div>
       <div class="services">
-        <article class="service glass" data-glass><div class="service__image"><img src="/media/studio/service-contour.webp" srcset="/media/studio/service-contour-480.webp 480w, /media/studio/service-contour-640.webp 640w, /media/studio/service-contour.webp 800w" sizes="(max-width: 650px) calc(100vw - 40px), (max-width: 1023px) 44vw, min(29vw, 410px)" width="800" height="600" alt="Вода стекает с крыла автомобиля" loading="lazy"></div><div class="service__body glass__body"><h3>Контур</h3><p>Двухфазная мойка кузова, очистка дисков и проёмов, сушка воздухом.</p><a href="#booking" data-package="contour">Выбрать «Контур» <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M6.5 17.5 17.5 6.5m-8 0h8v8" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></article>
-        <article class="service glass" data-glass><div class="service__image"><img src="/media/studio/service-relief.webp" srcset="/media/studio/service-relief-480.webp 480w, /media/studio/service-relief-640.webp 640w, /media/studio/service-relief.webp 800w" sizes="(max-width: 650px) calc(100vw - 40px), (max-width: 1023px) 44vw, min(29vw, 410px)" width="800" height="600" alt="Бережная уборка тёмного салона" loading="lazy"></div><div class="service__body glass__body"><h3>Рельеф</h3><p>Мойка, деликатная уборка салона и финишный защитный состав для кузова.</p><a href="#booking" data-package="relief">Выбрать «Рельеф» <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M6.5 17.5 17.5 6.5m-8 0h8v8" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></article>
-        <article class="service glass" data-glass><div class="service__image"><img src="/media/studio/service-depth.webp" srcset="/media/studio/service-depth-480.webp 480w, /media/studio/service-depth-640.webp 640w, /media/studio/service-depth.webp 800w" sizes="(max-width: 650px) calc(100vw - 40px), (max-width: 1023px) 44vw, min(29vw, 410px)" width="800" height="600" alt="Полировальная машинка на глянцевом кузове" loading="lazy"></div><div class="service__body glass__body"><h3>Глубина</h3><p>Подготовка кузова, одношаговая полировка и нанесение керамического покрытия.</p><a href="#booking" data-package="depth">Выбрать «Глубину» <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M6.5 17.5 17.5 6.5m-8 0h8v8" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></article>
+        <article class="service glass" data-glass><div class="service__image"><img src="/media/studio/service-contour.webp" srcset="/media/studio/service-contour-480.webp 480w, /media/studio/service-contour-640.webp 640w, /media/studio/service-contour.webp 800w" sizes="(max-width: 650px) calc(100vw - 40px), (max-width: 1023px) 44vw, min(29vw, 410px)" width="800" height="600" alt="Вода стекает с крыла автомобиля" loading="lazy"></div><div class="service__body glass__body"><h3>Контур</h3><p>Двухфазная мойка кузова, очистка дисков и проёмов, сушка воздухом.</p><a href="#booking" data-package="contour">Выбрать «Контур»</a></div></article>
+        <article class="service glass" data-glass><div class="service__image"><img src="/media/studio/service-relief.webp" srcset="/media/studio/service-relief-480.webp 480w, /media/studio/service-relief-640.webp 640w, /media/studio/service-relief.webp 800w" sizes="(max-width: 650px) calc(100vw - 40px), (max-width: 1023px) 44vw, min(29vw, 410px)" width="800" height="600" alt="Бережная уборка тёмного салона" loading="lazy"></div><div class="service__body glass__body"><h3>Рельеф</h3><p>Мойка, деликатная уборка салона и финишный защитный состав для кузова.</p><a href="#booking" data-package="relief">Выбрать «Рельеф»</a></div></article>
+        <article class="service glass" data-glass><div class="service__image"><img src="/media/studio/service-depth.webp" srcset="/media/studio/service-depth-480.webp 480w, /media/studio/service-depth-640.webp 640w, /media/studio/service-depth.webp 800w" sizes="(max-width: 650px) calc(100vw - 40px), (max-width: 1023px) 44vw, min(29vw, 410px)" width="800" height="600" alt="Полировальная машинка на глянцевом кузове" loading="lazy"></div><div class="service__body glass__body"><h3>Глубина</h3><p>Подготовка кузова, одношаговая полировка и нанесение керамического покрытия.</p><a href="#booking" data-package="depth">Выбрать «Глубину»</a></div></article>
       </div>
     </div>
     </section>
     <section class="section container studio" id="studio" aria-labelledby="studio-title" tabindex="-1">
       <figure class="studio__visual" data-studio-photo data-reveal>
         <div class="studio__perspective" data-studio-perspective>
-          <div class="studio__frame glass" data-glass id="studio-frame">
+          <div class="studio__frame" id="studio-frame">
             <div class="studio__photos" data-studio-photos>
               <img src="/media/studio/studio-process.webp" srcset="/media/studio/studio-process-720.webp 720w, /media/studio/studio-process.webp 1440w" sizes="(max-width: 650px) 90vw, min(46vw, 610px)" width="1440" height="810" alt="Мастер осматривает кузов под направленным светом" loading="lazy" decoding="async">
               <img src="/media/studio/booking-background.webp" width="1440" height="810" alt="Глянцевый кузов в тёмном детейлинг-боксе" loading="lazy" decoding="async" aria-hidden="true">
@@ -148,12 +149,12 @@
           <button type="button" aria-controls="studio-frame" aria-pressed="false" data-view="1">Бокс</button>
         </figcaption>
       </figure>
-      <div class="studio__content glass" data-glass data-reveal><div class="glass__body"><p class="eyebrow">Студия</p><h2 id="studio-title">Сначала смотрим на кузов</h2><p>Под направленным светом видны налёт, следы от капель и мелкие риски. Осматриваем автомобиль вместе с вами и показываем, что можно убрать мойкой, а где пригодится полировка.</p>
+      <div class="studio__content" data-reveal><div class="glass__body"><h2 id="studio-title">Сначала смотрим на кузов</h2><p>Под направленным светом видны налёт, следы от капель и мелкие риски. Осматриваем автомобиль вместе с вами и показываем, что можно убрать мойкой, а где пригодится полировка.</p>
         <ol class="studio__steps"><li><span>1</span>Два этапа мойки</li><li><span>2</span>Отдельный уход за деталями</li><li><span>3</span>Приёмка под светом</li></ol></div></div>
     </section>
     <section class="section container faq" id="faq" aria-labelledby="faq-title" tabindex="-1">
-      <div data-reveal><p class="eyebrow">Вопросы</p><h2 id="faq-title">Перед визитом</h2></div>
-      <div class="faq__items glass" data-glass data-faq data-reveal><div class="glass__body">
+      <div data-reveal><h2 id="faq-title">Перед визитом</h2></div>
+      <div class="faq__items" data-faq data-reveal><div class="glass__body">
         <details><summary>Сколько занимает мойка?<span aria-hidden="true"></span></summary><p>На «Контур» закладываем от 75 минут. Время зависит от класса и состояния автомобиля.</p></details>
         <details><summary>Что входит в уборку салона?<span aria-hidden="true"></span></summary><p>В «Рельефе» пылесосим салон и коврики, очищаем доступный пластик и моем стёкла изнутри.</p></details>
         <details><summary>Можно приехать с керамикой или плёнкой?<span aria-hidden="true"></span></summary><p>Перед мойкой уточним, какое покрытие на кузове и когда его нанесли, затем подберём состав.</p></details>
@@ -165,7 +166,6 @@
       <div class="booking-layout">
         <div class="glass booking" data-glass data-reveal>
           <div class="glass__body booking__body">
-            <p class="eyebrow">Перед записью</p>
             <h2 id="booking-title">Подберите уход</h2>
             <p class="booking__intro">Выберите пакет и класс автомобиля, чтобы рассчитать время и стоимость.</p>
             <form class="booking__form" data-booking-fields hidden>
@@ -177,13 +177,13 @@
                 </label>
                 <label class="field">
                   <svg class="field__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M4.5 17v2m15-2v2M5 10l2-4h10l2 4m-15 0h16l1 3v4H3v-4zM6 14h2m8 0h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <select name="class" data-car-class required><option value="s">S · купе, седан, хэтчбек</option><option value="m">M · универсал, кроссовер</option><option value="l">L · крупный SUV, минивэн, пикап</option></select>
+                  <select name="class" data-car-class required><option value="s">S: купе, седан, хэтчбек</option><option value="m">M: универсал, кроссовер</option><option value="l">L: крупный SUV, минивэн, пикап</option></select>
                   <span class="field__label">Класс авто</span>
                 </label>
                 <label class="field field--wide">
                   <svg class="field__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M4.5 16v3h3l10-10-3-3zm9-9 3 3m-.5-5 1.5-1.5 3 3L19 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   <input name="model" data-car-model type="text" placeholder=" " autocomplete="off" maxlength="70">
-                  <span class="field__label">Марка и модель · необязательно</span>
+                  <span class="field__label">Марка и модель (необязательно)</span>
                 </label>
               </div>
               <output class="booking__summary" data-estimate aria-live="polite">
@@ -200,11 +200,10 @@
             <noscript><p>Чтобы рассчитать время и цену по классу автомобиля, включите JavaScript.</p></noscript>
           </div>
         </div>
-        <aside class="glass voucher" data-glass data-reveal aria-labelledby="voucher-title">
+        <aside class="voucher" data-reveal aria-labelledby="voucher-title">
           <div class="glass__body voucher__body">
-            <p class="eyebrow">Первый визит</p>
             <h3 id="voucher-title">−15%</h3>
-            <p>На «Контур» или «Рельеф» после подтверждения студией.</p>
+            <p><strong>На первый визит.</strong> На «Контур» или «Рельеф» после подтверждения студией.</p>
             <button type="button" class="voucher__action" data-coupon aria-pressed="false" hidden>Применить к расчёту</button>
             <p class="voucher__status" data-coupon-status role="status" hidden></p>
             <div class="voucher__stub">
@@ -220,7 +219,7 @@
     </div>
   </main>
   <footer class="footer">
-    <div class="container footer__inner glass" data-glass>
+    <div class="container footer__inner">
       <div class="footer__identity">
         <a class="brand" href="#main"><svg aria-hidden="true" viewBox="0 0 36 30" fill="none"><path d="M5 6l10 19 10-19M13 6l8 15M27 6h4l-7 13" stroke="currentColor" stroke-width="1.65" stroke-linecap="square" stroke-linejoin="round"/></svg><span>VORTEX WASH</span></a>
         <p>Студия ухода за автомобилем в Омске</p>
@@ -230,7 +229,7 @@
         <a href="#studio">Студия</a>
         <a href="#faq">Перед визитом</a>
       </nav>
-      <a class="footer__cta" href="#booking">Подобрать уход <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M6.5 17.5 17.5 6.5m-8 0h8v8" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="footer__cta" href="#booking">Подобрать уход</a>
     </div>
   </footer>
   <script type="module" src="/src/main.js"></script>

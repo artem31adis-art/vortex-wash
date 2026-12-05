@@ -65,7 +65,7 @@ export function initIntro(hero, car) {
 
   async function assemble() {
     let expired = false;
-    const ready = await Promise.race([carDecoded, pause(1050).then(() => { expired = true; return false; })]);
+    const ready = await Promise.race([carDecoded, pause(750).then(() => { expired = true; return false; })]);
     clearTimeout(deadline);
     if (cancelled) return;
 
@@ -74,9 +74,7 @@ export function initIntro(hero, car) {
     const frontStart = ready ? .76 : 0;
     if (ready) liftCar(scene, 0);
     if (expired) hero.dataset.carPending = '';
-    scene
-      .to(frontGlyphs, { yPercent: 0, opacity: 1, duration: .48, stagger: .052 }, frontStart)
-      .to(copy, { y: 0, opacity: 1, duration: .53 }, frontStart + .24);
+    scene.to(frontGlyphs, { yPercent: 0, opacity: 1, duration: .48, stagger: .052 }, frontStart);
 
     if (expired) carDecoded.then(loaded => {
       if (cancelled) return;
@@ -91,9 +89,9 @@ export function initIntro(hero, car) {
   window.addEventListener('pagehide', cancel, { signal, once: true });
   preference.addEventListener('change', cancel, { signal, once: true });
 
-  const minimum = Math.max(0, 440 - (performance.now() - (window.vortexIntroStart ?? performance.now())));
+  const minimum = Math.max(0, 220 - (performance.now() - (window.vortexIntroStart ?? performance.now())));
   const minimumHold = new Promise(resolve => { hold = setTimeout(resolve, minimum); });
-  Promise.all([minimumHold, Promise.race([fonts, pause(530)])]).then(() => {
+  Promise.all([minimumHold, Promise.race([fonts, pause(260)])]).then(() => {
     clearTimeout(deadline);
     if (cancelled) return;
     if (!root.classList.contains('intro-pending')) { cancel(); return; }
@@ -107,12 +105,13 @@ export function initIntro(hero, car) {
       gsap.set([...leading, copy], { y: 16, opacity: 0 });
     }
     opening = gsap.timeline({ defaults: { ease: 'vortexEntry' }, onComplete: showHero ? assemble : cancel })
-      .to(shutter, { yPercent: -100, duration: .61, ease: 'power2.inOut' })
-      .call(revealPage, [], .61);
+      .to(shutter, { yPercent: -100, duration: .48, ease: 'power2.inOut' })
+      .call(revealPage, [], .48);
     if (showHero) {
       opening
-        .to(glyphs, { yPercent: 0, opacity: 1, stagger: .07, duration: .47 }, .24)
-        .to(leading, { y: 0, opacity: 1, duration: .44, stagger: .07 }, .46);
+        .to(glyphs, { yPercent: 0, opacity: 1, stagger: .07, duration: .47 }, .16)
+        .to(leading, { y: 0, opacity: 1, duration: .4, stagger: .055 }, .34)
+        .to(copy, { y: 0, opacity: 1, duration: .40 }, .48);
       window.addEventListener('scroll', () => { if (scrollY > hero.clientHeight * .42) cancel(); }, { signal, passive: true });
     }
   });

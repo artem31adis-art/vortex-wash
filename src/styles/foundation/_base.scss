@@ -2,6 +2,55 @@
   color-scheme: dark;
   --bg: #07080A;
   --ribbon: #D8E6FF;
+  --ribbon-metal: #586574;
+  --ribbon-still: #8895a21a;
+  --white: #FFFFFF;
+  --mask: #000000;
+  --mask-rgb: 0 0 0;
+  --header-ring: rgba(255,255,255,.22);
+  --glass-line: #b7c1cc48;
+  --glass-polish: #f0f3f55e;
+  --glass-bounce: #d3e2f42a;
+  --glass-absorption: #07080a68;
+  --glass-reflection: #ecf1f524;
+  --glass-tint: linear-gradient(155deg, #1d2024b8, #111316a6 52%, #090b0dd1);
+  --glass-fallback: #191b1e;
+  --glass-fallback-tint: #15181be0;
+  --studio-graphite: #191b1eab;
+  --field-bg: #171719;
+  --service-photo-haze: #10161d31;
+  --service-photo-shadow: #111821d9;
+  --studio-reflection: rgba(216,230,255,.24);
+  --studio-edge: rgba(235,247,255,.66);
+  --faq-active: rgba(209,226,255,.056);
+  --voucher-active: rgba(232,232,230,.12);
+  --voucher-perforation: rgba(216,230,255,.36);
+  --hero-ground: #0b1017;
+  --hero-shadow-ink: #080a0c;
+  --hero-sky-tint: #080a0cba;
+  --hero-horizon-tint: #080a0c99;
+  --hero-vignette: rgba(6,9,13,.44);
+  --hero-lightning: rgba(171,133,231,.24);
+  --hero-label: #d9e3eb;
+  --hero-title-back: #e5e9e9;
+  --hero-title-front: #eef1ee;
+  --hero-title-shadow: rgba(8,10,12,.37);
+  --hero-copy: #d1d8dd;
+  --hero-tire: #010205;
+  --hero-tire-rgb: 1 2 5;
+  --hero-far-tire: #020306;
+  --hero-far-tire-rgb: 2 3 6;
+  --hero-undercarriage-rgb: 1 3 7;
+  --hero-rim: rgba(170,204,246,.48);
+  --hero-led-main: rgba(179,210,239,.28);
+  --hero-led-main-halo: rgba(134,177,214,.12);
+  --hero-led-side: rgba(188,215,240,.25);
+  --hero-led-side-halo: rgba(131,171,210,.08);
+  --hero-mist-back: rgba(136,161,182,.26);
+  --hero-mist-back-halo: rgba(110,139,166,.1);
+  --hero-mist-front: rgba(114,143,169,.16);
+  --hero-mist-front-halo: rgba(105,134,160,.07);
+  --hero-mist-horizon: rgba(138,162,183,.13);
   --surface: #19191b;
   --surface-raised: #202023;
   --ink: #f3f4ef;
@@ -15,9 +64,11 @@
   --control: cubic-bezier(.12, .23, .5, 1);
   --gutter: clamp(20px, 5vw, 80px);
   --hero-gutter: clamp(20px, 4.1vw, 74px);
+  --chrome-max: 1322px;
   --header: 82px;
 }
 *, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
 body { margin: 0; color: var(--ink); background: var(--bg); font: 500 1rem/1.6 var(--body); }
 h1, h2, h3, p, dl, dd { margin: 0; }
 a { color: inherit; text-decoration: none; }

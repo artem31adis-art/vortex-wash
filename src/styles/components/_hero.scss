@@ -1,26 +1,25 @@
-.hero { position: relative; isolation: isolate; overflow: clip; background: #0b1017; }
+.hero { position: relative; isolation: isolate; overflow: clip; background: var(--hero-ground); color: var(--ink); }
 .hero__atmosphere {
   position: absolute; inset: 0; z-index: 0;
-  background: linear-gradient(180deg, #080a0cba, transparent 33%, transparent 58%, #080a0c 96%),
-    radial-gradient(ellipse at 58% 47%, transparent 33%, rgba(6,9,13,.44) 100%),
+  background: linear-gradient(180deg, var(--hero-sky-tint), transparent 33%, transparent 58%, var(--hero-shadow-ink) 96%),
+    radial-gradient(ellipse at 58% 47%, transparent 33%, var(--hero-vignette) 100%),
     url('/media/hero/hero-storm.webp') center 53% / cover no-repeat;
 }
 .hero__storm {
   position: absolute; inset: 0; z-index: 1; opacity: 0; pointer-events: none; mix-blend-mode: screen;
-  mask-image: radial-gradient(ellipse 75% 59% at 33% 16%, #000 22%, rgba(0,0,0,.83) 45%, transparent 98%);
+  mask-image: radial-gradient(ellipse 75% 59% at 33% 16%, var(--mask) 22%, rgb(var(--mask-rgb) / .83) 45%, transparent 98%);
 }
 .hero__storm picture, .hero__storm canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero__storm img { width: 100%; height: 100%; object-fit: cover; object-position: center 53%; }
 .hero__storm:not([data-painted]) canvas, .hero__storm[data-painted] picture { visibility: hidden; }
 .hero__storm::after {
   content: ''; position: absolute; inset: 0;
-  background: radial-gradient(ellipse at 29% 27%, rgba(171,133,231,.24), transparent 49%);
+  background: radial-gradient(ellipse at 29% 27%, var(--hero-lightning), transparent 49%);
   mix-blend-mode: screen;
 }
 .hero__scene { position: relative; z-index: 2; min-height: max(765px, 100svh); padding: calc(var(--header) + 32px) var(--hero-gutter) 65px; }
-.hero__label { display: flex; align-items: center; gap: 10px; color: #d9e3eb; font: 650 .86rem/1.4 var(--body); letter-spacing: .035em; text-shadow: 0 1px 7px #080a0c; }
+.hero__label { display: flex; align-items: center; gap: 10px; color: var(--hero-label); font: 650 .86rem/1.4 var(--body); text-shadow: 0 1px 7px var(--hero-shadow-ink); }
 .hero__label span { width: 22px; height: 1px; background: var(--steel); }
-.hero__label i { width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
 .hero__stage {
   --vehicle-width: min(78cqw, 1200px);
   --vehicle-top: 12%;
@@ -29,10 +28,11 @@
 .hero__back {
   position: absolute; z-index: 2; top: clamp(5px, .7vw, 16px); inset-inline: 0; text-align: center;
   font: 300 15.05cqw/.97 var(--display);
-  letter-spacing: .024em; text-transform: uppercase; color: #e5e9e9; text-shadow: 0 2px 20px rgba(8,10,12,.37);
+  letter-spacing: .024em; text-transform: uppercase; color: var(--hero-title-back); text-shadow: 0 2px 20px var(--hero-title-shadow);
 }
 .hero__mask { overflow: hidden; padding-block: .09em; }
-.hero__letters { display: inline-block; margin-inline-end: -.024em; white-space: nowrap; }
+.hero__letters { display: inline-block; margin-inline-end: -.024em; white-space: nowrap; cursor: default; }
+.hero__back, .hero__front { cursor: default; }
 .hero__glyph {
   position: relative; display: inline-grid; grid-template-columns: max-content; vertical-align: baseline;
 }
@@ -48,20 +48,20 @@
 .hero__shadow {
   position: absolute; inset: 0 0 -7%; z-index: 1;
   background:
-    radial-gradient(ellipse 4.7% 1.76% at 54% 89.7%, #010205 12%, rgba(1,2,5,.9) 42%, transparent 100%),
-    radial-gradient(ellipse 3.9% 1.5% at 88.5% 78.5%, #010205 12%, rgba(1,2,5,.87) 42%, transparent 100%),
-    radial-gradient(ellipse 4% 1.5% at 13% 85.1%, #020306 10%, rgba(2,3,6,.83) 43%, transparent 100%),
-    radial-gradient(ellipse 4.3% 1.45% at 75% 73.8%, #020306 10%, rgba(2,3,6,.86) 43%, transparent 100%);
+    radial-gradient(ellipse 4.7% 1.76% at 54% 89.7%, var(--hero-tire) 12%, rgb(var(--hero-tire-rgb) / .9) 42%, transparent 100%),
+    radial-gradient(ellipse 3.9% 1.5% at 88.5% 78.5%, var(--hero-tire) 12%, rgb(var(--hero-tire-rgb) / .87) 42%, transparent 100%),
+    radial-gradient(ellipse 4% 1.5% at 13% 85.1%, var(--hero-far-tire) 10%, rgb(var(--hero-far-tire-rgb) / .83) 43%, transparent 100%),
+    radial-gradient(ellipse 4.3% 1.45% at 75% 73.8%, var(--hero-far-tire) 10%, rgb(var(--hero-far-tire-rgb) / .86) 43%, transparent 100%);
 }
 .hero__shadow::before {
   content: ''; position: absolute; inset: 72% 5% 5% 6%; transform: rotate(-6deg);
   background:
-    radial-gradient(ellipse 44% 17% at 55% 40%, rgba(1,2,5,.95), rgba(1,2,5,.82) 48%, transparent 100%),
-    radial-gradient(ellipse 53% 46% at 49% 53%, rgba(1,3,7,.72), rgba(1,3,7,.41) 55%, transparent 98%);
+    radial-gradient(ellipse 44% 17% at 55% 40%, rgb(var(--hero-tire-rgb) / .95), rgb(var(--hero-tire-rgb) / .82) 48%, transparent 100%),
+    radial-gradient(ellipse 53% 46% at 49% 53%, rgb(var(--hero-undercarriage-rgb) / .72), rgb(var(--hero-undercarriage-rgb) / .41) 55%, transparent 98%);
 }
 .hero__rim {
   position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
-  filter: drop-shadow(0 0 1.4px rgba(170,204,246,.48));
+  filter: drop-shadow(0 0 1.4px var(--hero-rim));
   opacity: calc(.22 + var(--storm-light, 0) * .68);
 }
 .hero__lamps { position: absolute; z-index: 2; inset: 0; mix-blend-mode: screen; pointer-events: none; }
@@ -69,19 +69,19 @@
 .hero__lamps::after {
   content: ''; position: absolute; inset: 0 -5% -9% -14%;
   background:
-    radial-gradient(ellipse 19% 5.2% at 27% 91%, rgba(179,210,239,.28), rgba(134,177,214,.12) 48%, transparent 99%),
-    radial-gradient(ellipse 13% 3.9% at 15% 85%, rgba(188,215,240,.25), rgba(131,171,210,.08) 57%, transparent 98%);
+    radial-gradient(ellipse 19% 5.2% at 27% 91%, var(--hero-led-main), var(--hero-led-main-halo) 48%, transparent 99%),
+    radial-gradient(ellipse 13% 3.9% at 15% 85%, var(--hero-led-side), var(--hero-led-side-halo) 57%, transparent 98%);
 }
 .hero__mist {
   position: absolute; z-index: 4; inset: 0 -14% -13%; pointer-events: none;
   background:
-    radial-gradient(ellipse 34% 10% at 77% 74%, rgba(136,161,182,.26), rgba(110,139,166,.1) 54%, transparent 100%),
-    radial-gradient(ellipse 44% 9% at 46% 85%, rgba(114,143,169,.16), rgba(105,134,160,.07) 58%, transparent 100%);
-  mask-image: radial-gradient(ellipse 66% 38% at 62% 73%, #000 38%, transparent 100%);
+    radial-gradient(ellipse 34% 10% at 77% 74%, var(--hero-mist-back), var(--hero-mist-back-halo) 54%, transparent 100%),
+    radial-gradient(ellipse 44% 9% at 46% 85%, var(--hero-mist-front), var(--hero-mist-front-halo) 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 66% 38% at 62% 73%, var(--mask) 38%, transparent 100%);
 }
 .hero__atmosphere::after {
   content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse 74% 4.2% at 61% 57%, rgba(138,162,183,.13), transparent 100%);
+  background: radial-gradient(ellipse 74% 4.2% at 61% 57%, var(--hero-mist-horizon), transparent 100%);
 }
 .hero::after {
   content: ''; position: absolute; inset: 0; z-index: 6; pointer-events: none;
@@ -91,8 +91,8 @@
 .hero__reflect {
   position: absolute; inset: 0 0 -15%; opacity: .39;
   mask-image:
-    radial-gradient(ellipse 32% 17% at 26% 84%, rgba(0,0,0,.8) 22%, transparent 91%),
-    linear-gradient(180deg, transparent 64%, rgba(0,0,0,.67) 76%, rgba(0,0,0,.79) 81%, transparent 98%);
+    radial-gradient(ellipse 32% 17% at 26% 84%, rgb(var(--mask-rgb) / .8) 22%, transparent 91%),
+    linear-gradient(180deg, transparent 64%, rgb(var(--mask-rgb) / .67) 76%, rgb(var(--mask-rgb) / .79) 81%, transparent 98%);
 }
 .hero__reflect img {
   width: 100%; height: auto;
@@ -102,15 +102,19 @@
 }
 .hero__front {
   position: absolute; z-index: 4; right: 5.5cqw; top: calc(var(--vehicle-top) + var(--vehicle-width) * .455 - .29em);
-  color: #eef1ee; pointer-events: none; text-shadow: 0 2px 32px #080a0c99;
+  color: var(--hero-title-front); pointer-events: none; text-shadow: 0 2px 32px var(--hero-horizon-tint);
   font: 300 10.1cqw/1 var(--display); letter-spacing: .018em; text-transform: uppercase;
 }
 .hero__front .hero__letters { margin-inline-end: -.018em; }
 .hero__plain-e { width: .766em; grid-template-columns: 1fr; text-align: center; }
 .hero__plain-e > span { display: inline-block; font: calc(380 + var(--glyph-force, 0) * 280) 1.04em/.88 var(--body); letter-spacing: 0; transform: translateX(-50%) scaleX(1.34); }
 .hero__copy { position: absolute; z-index: 5; left: var(--hero-gutter); bottom: 76px; width: min(220px, 20%); }
-.hero__copy p { color: #d1d8dd; line-height: 1.55; margin-bottom: 21px; }
+.hero__copy p { color: var(--hero-copy); line-height: 1.55; margin-bottom: 21px; }
 .hero[data-no-car] .hero__vehicle, .hero[data-car-pending] .hero__vehicle { visibility: hidden; }
+@media (min-width: 1441px) {
+  .hero__label-wrap { margin-inline: max(0px, calc((100% - var(--chrome-max)) / 2)); }
+  .hero__copy, #hero-title { left: max(var(--hero-gutter), calc((100% - var(--chrome-max)) / 2)); }
+}
 @media (min-width: 651px) and (max-width: 950px) {
   .hero__stage { height: 460px; }
   .hero__scene { min-height: 720px; }
@@ -118,12 +122,12 @@
 }
 @media (max-width: 650px) {
   .hero__scene { min-height: 0; padding-block: calc(var(--header) + 18px) 40px; }
-  .hero__atmosphere { background-image: linear-gradient(180deg,#080a0c99, transparent 36%, #080a0c 94%), url('/media/hero/hero-storm-mobile.webp'); background-position: center; }
+  .hero__atmosphere { background-image: linear-gradient(180deg,var(--hero-horizon-tint), transparent 36%, var(--hero-shadow-ink) 94%), url('/media/hero/hero-storm-mobile.webp'); background-position: center; }
   .hero__label { font-size: .81rem; }
   .hero__stage { --vehicle-width: 102cqw; --vehicle-top: 18%; height: 71vw; max-height: 450px; margin-top: 16px; }
   .hero__back { top: 6vw; font-size: 15.75cqw; }
   .hero__storm img { object-position: center; }
-  .hero__storm { mask-image: radial-gradient(ellipse 84% 61% at 43% 17%, #000 20%, transparent 97%); }
+  .hero__storm { mask-image: radial-gradient(ellipse 84% 61% at 43% 17%, var(--mask) 20%, transparent 97%); }
   .hero__vehicle { right: -1cqw; }
   .hero__front { right: 2cqw; font-size: 12.35cqw; }
   .hero__copy { position: relative; inset: auto; width: 100%; }
